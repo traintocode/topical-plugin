@@ -1,1 +1,13 @@
-{}
+{
+  "name": "topical",
+  "version": "1.1.0",
+  "description": "Design, draft, preview, and publish branded newsletters in your Topical workspace.",
+  "author": {
+    "name": "Topical",
+    "email": "support@usetopical.com",
+    "url": "https://usetopical.com/"
+  },
+  "homepage": "https://usetopical.com/",
+  "license": "MIT",
+  "keywords": ["newsletter", "editorial", "email", "publishing", "brevo", "slack"]
+}
