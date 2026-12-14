@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "topical": {
+      "type": "http",
+      "url": "https://app.usetopical.com/api/mcp"
+    }
+  }
+}
