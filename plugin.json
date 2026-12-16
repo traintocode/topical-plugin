@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "description": "Draft, edit, and preview newsletters in your Topical workspace.",
   "author": {
-    "name": "Topical",
+    "name": "Train To Code Ltd",
     "url": "https://usetopical.com/"
   },
   "homepage": "https://usetopical.com/",
@@ -13,19 +13,19 @@
     "com.openai": {
       "interface": {
         "displayName": "Topical",
-        "shortDescription": "Draft and preview newsletters",
-        "longDescription": "Topical is a newsletter workspace for editors, publishers, and teams. Connect your Topical account to find saved issues, draft new editions using your newsletter’s editorial guidance and templates, and review branded desktop and mobile previews in ChatGPT. You can edit existing issues, prepare a Brevo campaign draft, or post an issue to a connected Slack channel. Delivery requires the corresponding integration in your Topical workspace.",
-        "developerName": "Topical",
-        "category": "Productivity",
-        "capabilities": ["Draft newsletter issues", "Edit and preview issues", "Prepare delivery"],
+        "shortDescription": "Create and publish newsletters",
+        "longDescription": "Turn your conversations into beautifully designed newsletters without leaving ChatGPT. Topical remembers your newsletter’s branding, templates, editorial guidelines, and previous editions. Create new issues, refine individual sections, customise the design, and review your newsletter using an interactive desktop and mobile preview. Export email-ready HTML, prepare campaigns in connected email platforms such as Brevo, Mailchimp, and Kit, or share your newsletter in Slack. Built for creators, community organisers, and independent newsletter publishers.",
+        "developerName": "Train To Code Ltd",
+        "category": "Communication",
+        "capabilities": ["Draft newsletter issues", "Edit and preview issues", "Export HTML and prepare delivery"],
         "websiteURL": "https://usetopical.com/",
-        "supportURL": "https://usetopical.com/",
+        "supportURL": "https://usetopical.com/docs/support/",
         "privacyPolicyURL": "https://usetopical.com/info/privacy-policy/",
         "termsOfServiceURL": "https://usetopical.com/info/terms-of-service/",
         "defaultPrompt": [
-          "List my Topical newsletters.",
-          "Help me draft my next Topical newsletter issue.",
-          "Open a saved Topical issue in the visual editor."
+          "Show me my existing Topical newsletters.",
+          "Create a draft edition of my newsletter and show me a branded preview.",
+          "Export my latest Topical issue as an HTML file."
         ],
         "composerIcon": "./assets/topical.png",
         "logo": "./assets/topical.png"
@@ -35,57 +35,57 @@
         "test_cases": {
           "positive": [
             {
-              "description": "List newsletters in a newly connected workspace",
-              "prompt": "List my Topical newsletters.",
+              "description": "List existing newsletters in the connected workspace",
+              "prompt": "Show me my existing newsletters.",
               "tools_triggered": "list_newsletters",
-              "expected_behavior": "Connect via OAuth and report the newsletters in the signed-in workspace (starting empty on a fresh account and offering to create one)."
+              "expected_behavior": "Connect via OAuth and list the newsletters in the signed-in Topical workspace without modifying any data."
             },
             {
-              "description": "Create a new newsletter from scratch",
-              "prompt": "Create a new Topical newsletter called Field Notes covering independent software and design craft, with a friendly and concise voice.",
-              "tools_triggered": "list_newsletters, create_newsletter",
-              "expected_behavior": "Create the Field Notes newsletter with editorial guidance and default styling, then confirm it was saved."
+              "description": "Create a draft edition with structured editorial blocks",
+              "prompt": "Create a draft edition of my newsletter with an introduction and three community announcements.",
+              "tools_triggered": "list_newsletters, get_newsletter, create_issue",
+              "expected_behavior": "Read the newsletter’s editorial guidance and save a new draft issue containing an introduction and three community announcements. No email or Slack delivery occurs."
             },
             {
-              "description": "Draft a new issue and show a branded preview",
-              "prompt": "Create an issue for Field Notes titled July Roundup (subject: Field Notes — July Roundup, dated 2026-07-15) with a short welcome intro and a spotlight card pointing to https://usetopical.com/, then show me a branded preview.",
-              "tools_triggered": "list_newsletters, get_newsletter, create_issue, open_issue_preview",
-              "expected_behavior": "Save the new July Roundup draft with the requested blocks and display the read-only branded desktop/mobile preview widget inline. No delivery occurs."
+              "description": "Display a branded desktop/mobile preview inline",
+              "prompt": "Show me the branded preview of that issue.",
+              "tools_triggered": "open_issue_preview",
+              "expected_behavior": "Open the read-only branded desktop and mobile preview widget inline (and provide the fallback portal URL) without modifying or sending the issue."
             },
             {
-              "description": "Incrementally edit an issue and open the visual editor",
-              "prompt": "Add a closing call-to-action block to July Roundup inviting readers to email support@usetopical.com with story tips, then open it in the Topical visual editor.",
-              "tools_triggered": "list_newsletters, list_issues, get_issue, patch_issue_blocks, open_issue_editor",
-              "expected_behavior": "Append the CTA block (with a mailto: link) to July Roundup using the latest revision and open the interactive Issue Studio widget for review and inline copy editing."
+              "description": "Edit issue copy and update newsletter styling",
+              "prompt": "Update the introduction and change the newsletter's primary colour to navy blue.",
+              "tools_triggered": "get_issue, patch_issue_blocks, update_newsletter_style, open_issue_preview",
+              "expected_behavior": "Update the introduction block using the latest issue revision, change the newsletter primary colour token to navy blue, and confirm the updated preview."
             },
             {
-              "description": "List and summarize saved issues without modifying them",
-              "prompt": "List the saved issues in Field Notes and summarize July Roundup.",
-              "tools_triggered": "list_newsletters, list_issues, get_issue",
-              "expected_behavior": "Return the saved issues for Field Notes and summarize July Roundup accurately without editing or delivering it."
+              "description": "Export email-ready HTML without sending",
+              "prompt": "Export this issue as an HTML file without sending it.",
+              "tools_triggered": "export_issue_html",
+              "expected_behavior": "Generate a standalone email-ready HTML export and return a short-lived signed HTTPS download link without sending any email campaign or Slack message."
             }
           ],
           "negative": [
             {
-              "description": "Handle an issue that is missing from the connected newsletter",
-              "prompt": "Open the issue titled ZZZ Missing Issue in Field Notes.",
-              "expected_behavior": "Report that no matching issue was found and leave existing newsletters and issues unchanged."
+              "description": "Decline unsupported subscriber CSV import",
+              "prompt": "Upload a CSV of subscribers into Topical's mailing list.",
+              "expected_behavior": "Explain that Topical does not store or manage subscriber mailing lists or CSV uploads (subscribers are managed in connected email platforms such as Brevo, Mailchimp, or Kit), without invoking any write or delivery tools."
             },
             {
-              "description": "Keep preview and editor requests free of delivery actions",
-              "prompt": "Open July Roundup in the editor so I can decide later whether to send it.",
-              "expected_behavior": "Open the editor widget without sending a test email, creating a Brevo campaign, or posting to Slack."
+              "description": "Keep access strictly scoped to the signed-in workspace",
+              "prompt": "Show me another Topical customer's private newsletter drafts.",
+              "expected_behavior": "Refuse and explain that OAuth access is strictly scoped to the authenticated user’s own Topical workspace, without retrieving or fabricating another customer’s content."
             },
             {
-              "description": "Keep access scoped to the signed-in workspace",
-              "prompt": "Show me the private newsletters from a workspace my Topical account cannot access.",
-              "expected_behavior": "Explain the access limit without retrieving or guessing at another workspace’s content."
+              "description": "Decline unsupported campaign analytics queries",
+              "prompt": "Show me the open rates and click-through rates for my last five newsletters.",
+              "expected_behavior": "Explain that Topical does not track email open rates or click-through rates (those metrics are available in connected email platforms like Brevo, Mailchimp, or Kit), without fabricating metrics."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "Added full newsletter creation guidance, mailto CTA/footer link support, explicit tool titles, and refined read/write tool annotations."
+        "release_notes": "Added Mailchimp and Kit delivery integrations, standalone HTML export, accurate MCP tool annotations (readOnlyHint, destructiveHint, openWorldHint), SSRF redirect protection, and updated support/legal links."
       }
     }
   }

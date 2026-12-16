@@ -1,6 +1,6 @@
 ---
 name: topical-newsletters
-description: Use Topical to create and style newsletters, find saved issues, draft rich editorial editions using existing guidance and templates, preview or edit inline, and prepare Brevo or Slack delivery.
+description: Use Topical to create and style newsletters, find saved issues, draft rich editorial editions using existing guidance and templates, preview or edit inline, export email-ready HTML, and prepare Brevo, Mailchimp, Kit, or Slack delivery.
 ---
 
 # Work on a Topical newsletter
@@ -12,7 +12,7 @@ Topical is a newsletter design, memory, and publishing studio. You handle resear
 - When run as plugin setup or at the start of any newsletter task, call `list_newsletters`.
 - If authorization is required, use the plugin's OAuth connection flow. If the MCP tool is unavailable or authorization fails, tell the user Topical could not access the workspace — do not browse the Topical web portal as a fallback for an MCP request.
 - Always use the newsletter and issue UUIDs returned by Topical. If a newsletter or issue name is ambiguous, ask which match the user means before editing or saving.
-- Before drafting or editing an issue, call `get_newsletter` to load `editorialGuidance`, reusable `templates`, `savedBlocks`, Image Library `assets`, and connected delivery channels (Brevo / Slack).
+- Before drafting or editing an issue, call `get_newsletter` to load `editorialGuidance`, reusable `templates`, `savedBlocks`, Image Library `assets`, and connected delivery channels (Brevo, Mailchimp, Kit, Slack).
 
 ## 2. Creating and configuring a newsletter
 
@@ -47,5 +47,5 @@ When the user asks to create a new newsletter with `create_newsletter`:
 - After saving or updating an issue, call `open_issue_preview` to show a read-only desktop/mobile preview inline. Call `open_issue_editor` when the user wants interactive inline copy-editing controls. If the host client cannot display the widget, share the returned `portalUrl`.
 - Call `export_issue_html` when the user wants a downloadable, email-ready HTML file for another ESP.
 - **Stop at review unless delivery is explicitly requested.** Never deliver automatically after creating or previewing a draft.
-- `send_test_email` (emails a `[TEST]` copy to the signed-in user), `create_brevo_draft`, `send_brevo_campaign`, and `post_issue_to_slack` are distinct actions — only invoke the specific one the user asked for. Prefer `create_brevo_draft` first so the user can review and schedule in Brevo.
-- Always reuse the exact same `requestId` when retrying a Brevo or Slack delivery so Topical prevents duplicate sends.
+- `send_test_email` (emails a `[TEST]` copy to the signed-in user), `create_brevo_draft` / `send_brevo_campaign`, `create_mailchimp_draft` / `send_mailchimp_campaign`, `create_kit_draft` / `send_kit_broadcast`, and `post_issue_to_slack` are distinct actions — only invoke the specific one the user asked for. Prefer the draft tools (`create_brevo_draft`, `create_mailchimp_draft`, `create_kit_draft`) first so the user can review and schedule in their email platform.
+- Always reuse the exact same `requestId` when retrying a Brevo, Mailchimp, Kit, or Slack delivery so Topical prevents duplicate sends.
