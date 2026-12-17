@@ -48,6 +48,12 @@ function validatePlugin() {
   if (serverCfg.type !== "streamable-http" || !/^https:\/\//.test(String(serverCfg.url ?? ""))) {
     throw new Error(`MCP server "${serverName}" must use type "streamable-http" and an https:// url.`);
   }
+  const openaiAuth = serverCfg.extensions?.["com.openai"]?.auth;
+  if (openaiAuth && (openaiAuth.type === "oauth" || openaiAuth.type === "mixed")) {
+    if (!/^https:\/\//.test(String(openaiAuth.authorizationUrl ?? "")) || !/^https:\/\//.test(String(openaiAuth.tokenUrl ?? ""))) {
+      throw new Error(`MCP server "${serverName}" OAuth config must declare https:// authorizationUrl and tokenUrl.`);
+    }
+  }
 
   const openaiExt = plugin.extensions?.["com.openai"];
   const relativeRefs = [

@@ -23,3 +23,5 @@ Connect your Topical workspace to create and style newsletters, draft rich edito
 - **Privacy Policy:** https://usetopical.com/info/privacy-policy/
 - **Terms of Service:** https://usetopical.com/info/terms-of-service/
 - **Support:** https://usetopical.com/docs/support/ (or support@usetopical.com)
+
+Published by **Train To Code Ltd**, trading as **Topical**.

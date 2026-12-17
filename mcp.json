@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://api.usetopical.com/authorize",
+            "tokenUrl": "https://api.usetopical.com/token",
             "client": {
               "mode": "cimd"
             }
