@@ -22,6 +22,7 @@ const EXCLUDED_NAMES = new Set([
   ".mcp.json",
   ".DS_Store",
   "Thumbs.db",
+  "claude",
   "dist",
   "scripts",
 ]);
