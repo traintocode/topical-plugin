@@ -19,7 +19,7 @@ Topical is a newsletter design, memory, and publishing studio. You handle resear
 When the user asks to create a new newsletter with `create_newsletter`:
 
 - Capture `name`, `description`, `preheaderDefault`, and clear `editorialGuidance` (audience, voice, content priorities, and issue structure).
-- **Styling:** You can omit `styling` on initial creation so Topical applies clean defaults, or supply a complete theme (`colours` must be 6-digit `#RRGGBB` hex, `fonts` need `{ family, size, style }`). For partial tweaks to colours, fonts, spacing, or per-zone MJML layouts afterwards, always use `update_newsletter_style` instead of overwriting the whole newsletter.
+- **Styling:** New newsletters start with clean Topical default styling. To customise colours, fonts, spacing, or per-zone MJML layouts afterwards, always use `update_newsletter_style`.
 - **Reusable templates:** Structure `templates[].blocks` with rich editorial block kinds (`rich_text`, `heading`, `spotlight`, `article`, `video`, `listing`, `cta`, `callout`, `image`, `divider`). Both `https://` and `mailto:` URLs are supported on clickable links (`cta`, `spotlight`, `listing` items, `footer.links`). Image URLs (`logoUrl`, `bannerUrl`, `imageUrl`) must be `https://`.
 
 ## 3. Drafting rich editorial issues
