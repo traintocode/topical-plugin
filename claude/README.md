@@ -1,20 +1,14 @@
-# Topical Plugin for Claude
+# Topical for Claude
 
-Official Claude plugin for [Topical](https://usetopical.com/) — a newsletter design, memory, and publishing studio.
+Topical is a newsletter design, editorial memory, and publishing studio built by **Train To Code Ltd**.
 
-Connect your Topical workspace to create and style newsletters, draft rich editorial issues with automatic article and YouTube enrichment, review live desktop and mobile previews inline, export email-ready HTML, and prepare Brevo, Mailchimp, Kit, or Slack deliveries.
+Use Topical in Claude to create and manage newsletters, draft issues with structured editorial sections (intro prose, spotlights, curated articles, YouTube videos, structured listings, images, callouts, and calls to action), customise colours, fonts, and layouts, and review branded desktop and mobile previews inline.
 
-## What is included
+When an edition is ready, export standalone email-ready HTML, prepare draft campaigns in Brevo, Mailchimp, or Kit, or share the issue to Slack.
 
-- **Remote Topical connector:** Hosted Streamable HTTP server authenticated with OAuth 2.1 and PKCE.
-- **Editorial workflow skill:** Guides Claude through creating newsletters, drafting structured blocks (`spotlight`, `article`, `video`, `listing`, `cta`, `callout`, `image`), uploading chat photos to your Topical Image Library, applying incremental edits and visual styles, exporting HTML, and following safe delivery guardrails.
-- **Interactive Issue Studio preview:** Inline desktop and mobile preview and copy editor, with a direct link to your Topical workspace portal.
+## Data handling
 
-## Data handling and permissions
-
-- **Remote-only execution:** All actions run remotely on Topical's hosted service using your OAuth-authenticated Topical account, scoped strictly to your own workspace.
-- **What is sent and fetched:** Newsletter settings, editorial guidance, templates, issue drafts and edits, and any chat photos you ask Claude to upload to your Topical Image Library. When you add article or YouTube blocks, Topical fetches public page metadata (Open Graph images, publication names, favicons, and YouTube thumbnails) for those links.
-- **User-initiated exports and deliveries:** Standalone HTML exports return a short-lived signed HTTPS link. Sending a `[TEST]` email to your signed-in address, creating or sending a Brevo, Mailchimp, or Kit campaign or broadcast, or posting to a connected Slack channel only happens when you explicitly ask for that specific action and have connected that integration in your Topical workspace.
+All newsletter data is stored in your Topical workspace and accessed strictly within your authenticated account. Topical reads and stores your newsletter preferences, editorial guidance, templates, issue drafts, and images you choose to save to your Topical library. For article and video cards, Topical retrieves public titles, thumbnails, and publication icons for the links you include. Test emails, email platform drafts or sends, and Slack posts only occur when you explicitly ask for them.
 
 ## Links
 
@@ -23,5 +17,3 @@ Connect your Topical workspace to create and style newsletters, draft rich edito
 - [Privacy Policy](https://usetopical.com/info/privacy-policy/)
 - [Terms of Service](https://usetopical.com/info/terms-of-service/)
 - [Support & Contact](https://usetopical.com/docs/support/)
-
-Published by **Train To Code Ltd**, trading as **Topical**.
